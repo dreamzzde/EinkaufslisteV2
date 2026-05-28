@@ -28,6 +28,8 @@ const catEmpty  = $('categories-empty');
 const itmList   = $('items-list');
 const itmEmpty  = $('items-empty');
 const itmTitle  = $('items-title');
+const itemInput = $('item-input');
+const btnAddItem = $('btn-add-item');
 
 const modal        = $('modal');
 const modalTitle   = $('modal-title');
@@ -41,6 +43,7 @@ const confirmBdrop = $('confirm-backdrop');
 
 // ── View Navigation ───────────────────────────────────────────────────────────
 function showCategories() {
+  itemInput.blur();
   viewItems.classList.remove('active');
   viewCats.classList.remove('slide-out');
   viewCats.classList.add('active');
@@ -53,6 +56,8 @@ function showItems(catId) {
   if (!cat) return;
   currentCatId = catId;
   itmTitle.textContent = cat.name;
+  itemInput.value = '';
+  btnAddItem.disabled = true;
   viewCats.classList.add('slide-out');
   viewCats.classList.remove('active');
   viewItems.classList.add('active');
@@ -307,15 +312,27 @@ $('btn-clear-all').addEventListener('click', () => {
 
 $('btn-back').addEventListener('click', showCategories);
 
-$('btn-add-item').addEventListener('click', () => {
-  openModal('Neuer Artikel', 'Artikel eingeben …', name => {
-    const cat = db.categories.find(c => c.id === currentCatId);
-    if (!cat) return;
-    cat.items.push({ id: uid(), name, checked: false });
-    save();
-    renderItems();
-  });
+// ── Inline item input ─────────────────────────────────────────────────────────
+function submitItemInput() {
+  const name = itemInput.value.trim();
+  if (!name) return;
+  const cat = db.categories.find(c => c.id === currentCatId);
+  if (!cat) return;
+  cat.items.push({ id: uid(), name, checked: false });
+  save();
+  renderItems();
+  itemInput.value = '';
+  btnAddItem.disabled = true;
+  itemInput.focus();
+}
+
+itemInput.addEventListener('input', () => {
+  btnAddItem.disabled = itemInput.value.trim().length === 0;
 });
+itemInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); submitItemInput(); }
+});
+btnAddItem.addEventListener('click', submitItemInput);
 
 $('btn-clear-category').addEventListener('click', () => {
   const cat = db.categories.find(c => c.id === currentCatId);

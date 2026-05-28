@@ -116,7 +116,7 @@ body {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   padding: 14px;
-  padding-bottom: calc(110px + var(--safe-b));
+  padding-bottom: calc(24px + var(--safe-b));
   padding-left:  calc(14px + var(--safe-l));
   padding-right: calc(14px + var(--safe-r));
 }
@@ -238,6 +238,59 @@ body {
 .fab:active {
   transform: scale(0.94);
   box-shadow: 0 2px 8px rgba(34,197,94,0.3);
+}
+
+/* ── Inline Add-Bar (Items View) ── */
+.add-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px calc(14px + var(--safe-l)) 10px calc(14px + var(--safe-r));
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border);
+  flex-shrink: 0;
+}
+.add-bar-input {
+  flex: 1;
+  height: 44px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 0 14px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color 0.18s;
+}
+.add-bar-input:focus { border-color: var(--primary); }
+.add-bar-input::placeholder { color: var(--text2); }
+
+.add-bar-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.12s, background 0.18s;
+}
+.add-bar-btn:disabled {
+  background: var(--border);
+  color: var(--text2);
+  cursor: default;
+}
+.add-bar-btn:not(:disabled):active {
+  transform: scale(0.92);
+  background: var(--primary-dark);
 }
 
 /* ── Empty State ── */

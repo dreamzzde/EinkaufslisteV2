@@ -77,22 +77,28 @@
         </div>
       </header>
 
+      <div class="add-bar">
+        <input id="item-input" class="add-bar-input" type="text"
+               placeholder="Artikel hinzufügen …"
+               autocomplete="off" autocorrect="off"
+               autocapitalize="sentences" enterkeyhint="done">
+        <button id="btn-add-item" class="add-bar-btn" disabled aria-label="Hinzufügen">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+
       <main class="content">
         <ul id="items-list" class="list"></ul>
         <div id="items-empty" class="empty hidden">
           <span class="empty-icon">📝</span>
           <p class="empty-title">Keine Artikel</p>
-          <p class="empty-sub">Tippe auf + um einen Artikel hinzuzufügen</p>
+          <p class="empty-sub">Schreibe oben einen Artikel und tippe +</p>
         </div>
       </main>
-
-      <button id="btn-add-item" class="fab" aria-label="Artikel hinzufügen">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="2.5"
-             stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-        </svg>
-      </button>
     </div>
 
   </div><!-- #app -->
