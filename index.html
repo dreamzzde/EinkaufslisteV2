@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Einkaufsliste">
+  <meta name="theme-color" content="#22c55e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Einkaufsliste</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Kategorien-Ansicht ── -->
+    <div id="view-categories" class="view active">
+      <header class="header">
+        <div class="header-inner">
+          <div class="header-spacer"></div>
+          <h1 class="header-title">Einkaufsliste</h1>
+          <button id="btn-clear-all" class="btn-icon btn-danger-icon" aria-label="Alles löschen">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/><path d="M14 11v6"/>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <ul id="categories-list" class="list"></ul>
+        <div id="categories-empty" class="empty hidden">
+          <span class="empty-icon">🛒</span>
+          <p class="empty-title">Keine Kategorien</p>
+          <p class="empty-sub">Tippe auf + um eine Kategorie hinzuzufügen</p>
+        </div>
+      </main>
+
+      <button id="btn-add-category" class="fab" aria-label="Kategorie hinzufügen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ── Artikel-Ansicht ── -->
+    <div id="view-items" class="view">
+      <header class="header">
+        <div class="header-inner">
+          <button id="btn-back" class="btn-icon" aria-label="Zurück">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <h1 id="items-title" class="header-title">Kategorie</h1>
+          <button id="btn-clear-category" class="btn-icon btn-danger-icon" aria-label="Kategorie leeren">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/><path d="M14 11v6"/>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <ul id="items-list" class="list"></ul>
+        <div id="items-empty" class="empty hidden">
+          <span class="empty-icon">📝</span>
+          <p class="empty-title">Keine Artikel</p>
+          <p class="empty-sub">Tippe auf + um einen Artikel hinzuzufügen</p>
+        </div>
+      </main>
+
+      <button id="btn-add-item" class="fab" aria-label="Artikel hinzufügen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+    </div>
+
+  </div><!-- #app -->
+
+  <!-- ── Eingabe-Modal ── -->
+  <div id="modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop" id="modal-backdrop"></div>
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h2 id="modal-title" class="sheet-title"></h2>
+      <input id="modal-input" class="sheet-input" type="text"
+             autocomplete="off" autocorrect="off"
+             autocapitalize="sentences" enterkeyhint="done">
+      <div class="sheet-actions">
+        <button id="btn-modal-cancel" class="btn btn-secondary">Abbrechen</button>
+        <button id="btn-modal-ok"     class="btn btn-primary">Hinzufügen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Bestätigungs-Dialog ── -->
+  <div id="confirm" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop" id="confirm-backdrop"></div>
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h2 id="confirm-title"   class="sheet-title"></h2>
+      <p  id="confirm-message" class="sheet-message"></p>
+      <div class="sheet-actions">
+        <button id="btn-confirm-cancel" class="btn btn-secondary">Abbrechen</button>
+        <button id="btn-confirm-ok"     class="btn btn-danger">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

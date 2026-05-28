@@ -1,0 +1,332 @@
+/* ── Reset & Custom Properties ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --primary:      #22c55e;
+  --primary-dark: #16a34a;
+  --danger:       #ef4444;
+  --danger-dark:  #dc2626;
+  --bg:           #f2f2f7;
+  --card:         #ffffff;
+  --header-bg:    rgba(242,242,247,0.88);
+  --text:         #1c1c1e;
+  --text2:        #8e8e93;
+  --border:       rgba(60,60,67,0.18);
+  --shadow:       0 1px 4px rgba(0,0,0,0.08), 0 0.5px 1.5px rgba(0,0,0,0.05);
+  --radius:       13px;
+  --header-h:     52px;
+  --safe-t:       env(safe-area-inset-top,    0px);
+  --safe-b:       env(safe-area-inset-bottom, 0px);
+  --safe-l:       env(safe-area-inset-left,   0px);
+  --safe-r:       env(safe-area-inset-right,  0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #1c1c1e;
+    --card:      #2c2c2e;
+    --header-bg: rgba(28,28,30,0.88);
+    --text:      #ffffff;
+    --border:    rgba(255,255,255,0.10);
+  }
+}
+
+html, body {
+  height: 100%; overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none; -webkit-user-select: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+
+/* ── App Shell ── */
+#app {
+  position: relative;
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+
+/* ── Views ── */
+.view {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+  transform: translateX(100%);
+  transition: transform 0.34s cubic-bezier(0.25,0.46,0.45,0.94);
+  will-change: transform;
+}
+.view.active    { transform: translateX(0); pointer-events: auto; }
+.view.slide-out { transform: translateX(-28%); }
+
+/* ── Header ── */
+.header {
+  flex-shrink: 0;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border);
+  padding-top: var(--safe-t);
+  z-index: 10;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 calc(var(--safe-l) + 8px) 0 calc(var(--safe-r) + 8px);
+  gap: 4px;
+}
+.header-title {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.header-spacer { width: 40px; flex-shrink: 0; }
+
+/* ── Icon Buttons ── */
+.btn-icon {
+  width: 40px; height: 40px;
+  border: none; background: none;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+.btn-icon:active       { background: rgba(0,0,0,0.07); }
+.btn-danger-icon       { color: var(--danger); }
+
+/* ── Scrollable Content ── */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px;
+  padding-bottom: calc(110px + var(--safe-b));
+  padding-left:  calc(14px + var(--safe-l));
+  padding-right: calc(14px + var(--safe-r));
+}
+
+/* ── List ── */
+.list { list-style: none; }
+
+/* ── List Item ── */
+.list-item {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 9px;
+}
+.list-item:last-child { margin-bottom: 0; }
+
+/* Red delete background (revealed by swipe) */
+.swipe-bg {
+  position: absolute; inset: 0;
+  background: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 22px;
+  gap: 7px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.swipe-bg.armed { background: var(--danger-dark); }
+
+/* Sliding white foreground */
+.item-content {
+  position: relative;
+  z-index: 1;
+  background: var(--card);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 13px 16px;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: background 0.12s;
+}
+.item-content:active { background: color-mix(in srgb, var(--card) 94%, #000); }
+
+/* ── Category Row ── */
+.cat-name {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
+.cat-badge {
+  font-size: 13px;
+  color: var(--text2);
+  background: rgba(116,116,128,0.12);
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-weight: 500;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+.chevron {
+  color: var(--border);
+  flex-shrink: 0;
+  margin-left: 2px;
+  stroke: var(--text2);
+}
+
+/* ── Item Row ── */
+.checkbox {
+  width: 25px; height: 25px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  margin-right: 14px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s;
+}
+.checkbox.checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.checkbox svg { opacity: 0; transition: opacity 0.18s; }
+.checkbox.checked svg { opacity: 1; }
+
+.item-name {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 400;
+  transition: color 0.18s;
+}
+.item-name.checked {
+  text-decoration: line-through;
+  color: var(--text2);
+}
+
+/* ── FAB ── */
+.fab {
+  position: absolute;
+  bottom: calc(28px + var(--safe-b));
+  right: calc(22px + var(--safe-r));
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(34,197,94,0.45), 0 2px 6px rgba(0,0,0,0.15);
+  z-index: 20;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.fab:active {
+  transform: scale(0.94);
+  box-shadow: 0 2px 8px rgba(34,197,94,0.3);
+}
+
+/* ── Empty State ── */
+.empty {
+  display: flex; flex-direction: column;
+  align-items: center;
+  padding: 64px 32px 32px;
+  text-align: center;
+}
+.empty-icon  { font-size: 58px; margin-bottom: 18px; opacity: 0.75; }
+.empty-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.empty-sub   { font-size: 14px; color: var(--text2); line-height: 1.55; }
+
+/* ── Bottom Sheet Overlay ── */
+.overlay {
+  position: fixed; inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+}
+.overlay-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.sheet {
+  position: relative;
+  width: 100%;
+  background: var(--card);
+  border-radius: 18px 18px 0 0;
+  padding: 0 20px calc(20px + var(--safe-b));
+  animation: sheet-up 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0);    }
+}
+.sheet-handle {
+  width: 38px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 14px auto 18px;
+}
+.sheet-title {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.sheet-message {
+  font-size: 14px;
+  color: var(--text2);
+  text-align: center;
+  line-height: 1.55;
+  margin-bottom: 4px;
+}
+.sheet-input {
+  width: 100%;
+  height: 50px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 0 14px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color 0.18s;
+}
+.sheet-input:focus { border-color: var(--primary); }
+.sheet-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+.btn {
+  flex: 1; height: 52px;
+  border: none;
+  border-radius: 13px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  transition: opacity 0.12s, transform 0.12s;
+}
+.btn:active             { transform: scale(0.97); opacity: 0.85; }
+.btn-primary            { background: var(--primary); color: #fff; }
+.btn-secondary          { background: var(--bg);      color: var(--text); }
+.btn-danger             { background: var(--danger);  color: #fff; }
